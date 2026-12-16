@@ -32,18 +32,12 @@ Needs Node `^26.13.0` and ESLint `^9.15.0`.
 
 ## Rules
 
-<!-- An HTML table: GitHub keeps `nowrap`, so a rule name stays on one line -->
-<table>
-  <tr><th nowrap>Rule</th><th>Description</th></tr>
-  <tr>
-    <td nowrap><a href="src/rules/enforce-boundaries/README.md"><code>@asd14/workspace/enforce-boundaries</code></a></td>
-    <td>Report an import between the packages of an npm workspace that a constraint forbids</td>
-  </tr>
-  <tr>
-    <td nowrap><a href="src/rules/no-relative-packages/README.md"><code>@asd14/workspace/no-relative-packages</code></a></td>
-    <td>Report an import of another package of an npm workspace by a path into its folder, in place of its package name</td>
-  </tr>
-</table>
+- [`@asd14/workspace/enforce-boundaries`](src/rules/enforce-boundaries/README.md)
+  / Report an import between the packages of an npm workspace that a constraint
+  forbids
+- [`@asd14/workspace/no-relative-packages`](src/rules/no-relative-packages/README.md)
+  / Report an import of another package of an npm workspace by a path into its
+  folder, in place of its package name
 
 ## Develop
 
