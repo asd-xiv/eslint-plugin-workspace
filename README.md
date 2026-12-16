@@ -32,10 +32,10 @@ Needs Node `^26.13.0` and ESLint `^9.15.0`.
 
 ## Rules
 
-| Rule                                                                                | Description                                                                                                     |
-| :---------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
-| [`@asd14/workspace/enforce-boundaries`](src/rules/enforce-boundaries/README.md)     | Report an import between the packages of an npm workspace that a constraint forbids                             |
-| [`@asd14/workspace/no-relative-packages`](src/rules/no-relative-packages/README.md) | Report an import of another package of an npm workspace by a path into its folder, in place of its package name |
+| Rule, in `@asd14/workspace/`                                       | Description                                                                                                     |
+| :----------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| [`enforce-boundaries`](src/rules/enforce-boundaries/README.md)     | Report an import between the packages of an npm workspace that a constraint forbids                             |
+| [`no-relative-packages`](src/rules/no-relative-packages/README.md) | Report an import of another package of an npm workspace by a path into its folder, in place of its package name |
 
 ## Develop
 
