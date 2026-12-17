@@ -63,7 +63,7 @@ describe("utils/workspace :: readWorkspacePackages :: edge", () => {
 
     assert.deepStrictEqual(result, [])
     assert.deepStrictEqual(warnings, [
-      `WorkspacePluginWarning: No "workspaces" in "${path.join(dir, "package.json")}", so the rules of @asd14/eslint-plugin-workspace pass every file. Run ESLint from the workspace root`,
+      `WorkspacePluginWarning: No "workspaces" in "${path.join(dir, "package.json")}", so the rules of @asd14/eslint-plugin-workspace are disabled. Run ESLint from the workspace root`,
     ])
   })
 
@@ -75,7 +75,9 @@ describe("utils/workspace :: readWorkspacePackages :: edge", () => {
     })
 
     assert.deepStrictEqual(result, [])
-    assert.strictEqual(warnings.length, 1)
+    assert.deepStrictEqual(warnings, [
+      `WorkspacePluginWarning: No package.json in "${FIXTURES}", so the rules of @asd14/eslint-plugin-workspace are disabled. Run ESLint from the workspace root`,
+    ])
   })
 })
 

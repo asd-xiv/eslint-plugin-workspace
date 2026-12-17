@@ -20,10 +20,6 @@ type WorkspacePackage = {
 }
 
 const readJsonObject = (file: string): Record<string, unknown> | undefined => {
-  if (!fs.existsSync(file)) {
-    return undefined
-  }
-
   const json: unknown = JSON.parse(fs.readFileSync(file, "utf8"))
 
   return isPlainObject(json) ? json : undefined
@@ -59,11 +55,20 @@ const readWorkspacePackage = (
   }
 }
 
+// Warn the way ESLint does, so `--no-warnings` silences this warning and
+// ESLint's
+const warnNoWorkspace = (reason: string): void => {
+  process.emitWarning(
+    `${reason}, so the rules of @asd14/eslint-plugin-workspace are disabled. Run ESLint from the workspace root`,
+    "WorkspacePluginWarning"
+  )
+}
+
 /**
  * Read each package that `workspaces` lists, in the package.json in `root`.
  *
  * Returns `[]` when `root` has no package.json, or it lists no `workspaces`.
- * It warns then, because each rule passes every file.
+ * It warns then, because each rule is disabled.
  *
  * @example
  * readWorkspacePackages("/code/acme")
@@ -71,15 +76,19 @@ const readWorkspacePackage = (
  */
 const readWorkspacePackages = (root: string): WorkspacePackage[] => {
   const packageJsonFile = path.join(root, "package.json")
+
+  if (!fs.existsSync(packageJsonFile)) {
+    warnNoWorkspace(`No package.json in "${root}"`)
+
+    return []
+  }
+
   const globs = toStrings(readJsonObject(packageJsonFile)?.["workspaces"])
 
   if (globs.length === 0) {
-    // Warn the way ESLint does, so `--no-warnings` silences this warning and
-    // ESLint's
-    process.emitWarning(
-      `No "workspaces" in "${packageJsonFile}", so the rules of @asd14/eslint-plugin-workspace pass every file. Run ESLint from the workspace root`,
-      "WorkspacePluginWarning"
-    )
+    warnNoWorkspace(`No "workspaces" in "${packageJsonFile}"`)
+
+    return []
   }
 
   // Read the globs the way @npmcli/map-workspaces does for `npm install`: a

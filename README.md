@@ -27,17 +27,15 @@ Needs Node `^26.13.0` and ESLint `^9.15.0`.
 
 > [!IMPORTANT]\
 > Run ESLint from the workspace root, because the rules read `workspaces` from
-> the package.json in the folder ESLint runs in. In any other folder, they pass
-> every file and print a `WorkspacePluginWarning`
+> the package.json in the folder ESLint runs in. In any other folder, they are
+> disabled, and a `WorkspacePluginWarning` says so
 
 ## Rules
 
-- [`@asd14/workspace/enforce-boundaries`](src/rules/enforce-boundaries/README.md)
-  / Report an import between the packages of an npm workspace that a constraint
-  forbids
-- [`@asd14/workspace/no-relative-packages`](src/rules/no-relative-packages/README.md)
-  / Report an import of another package of an npm workspace by a path into its
-  folder, in place of its package name
+| Rule                                                                                | Autofix |
+| :---------------------------------------------------------------------------------- | ------- |
+| [`@asd14/workspace/enforce-boundaries`](src/rules/enforce-boundaries/README.md)     | no      |
+| [`@asd14/workspace/no-relative-packages`](src/rules/no-relative-packages/README.md) | no      |
 
 ## Develop
 
