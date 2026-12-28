@@ -61,7 +61,7 @@
     "release": "semantic-release"
   },
   "dependencies": {
-    "@asd14/m": "^14.5.0"
+    "@asd14/m": "^16.0.0"
   },
   "devDependencies": {
     "@asd14/eslint-config": "^20.1.0",

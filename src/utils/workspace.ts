@@ -1,7 +1,8 @@
 import fs from "node:fs"
 import path from "node:path"
 
-import { isPlainObject, partition } from "@asd14/m"
+import { partition } from "@asd14/m/array"
+import { isPlainObject } from "@asd14/m/type-guard"
 
 import { isInside } from "./is-inside.ts"
 
